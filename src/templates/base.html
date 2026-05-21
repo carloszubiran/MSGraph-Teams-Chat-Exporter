@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Teams Chat Exporter{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <style>
+        :root {
+            --pico-font-size: 95%;
+        }
+        nav.container-fluid {
+            border-bottom: 1px solid var(--pico-muted-border-color);
+            margin-bottom: 1.5rem;
+        }
+        .chat-row, .channel-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--pico-muted-border-color);
+        }
+        .chat-row:last-child, .channel-row:last-child {
+            border-bottom: none;
+        }
+        .chat-row label, .channel-row label {
+            flex: 1;
+            margin: 0;
+        }
+        .hidden-badge {
+            font-size: 0.75rem;
+            color: var(--pico-muted-color);
+            margin-left: 0.5rem;
+        }
+        .hidden-chat-row {
+            opacity: 0.5;
+            font-style: italic;
+        }
+        .team-header {
+            cursor: pointer;
+            user-select: none;
+            padding: 0.5rem 0;
+            font-weight: bold;
+            border-bottom: 1px solid var(--pico-muted-border-color);
+        }
+        .team-header:hover {
+            color: var(--pico-primary);
+        }
+        .team-children {
+            margin-left: 1.5rem;
+        }
+        .export-result {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: var(--pico-border-radius);
+            background: var(--pico-card-background-color);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: var(--pico-border-radius);
+            background: var(--pico-card-background-color);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--pico-primary);
+        }
+        .progress-bar {
+            margin: 1rem 0;
+        }
+        .hidden-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--pico-muted-border-color);
+        }
+        .toast {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--pico-border-radius);
+            background: var(--pico-primary);
+            color: var(--pico-primary-inverse);
+            z-index: 1000;
+            transition: opacity 0.3s;
+        }
+        .markdown-preview {
+            max-height: 70vh;
+            overflow-y: auto;
+            background: var(--pico-code-background-color);
+            padding: 1.5rem;
+            border-radius: var(--pico-border-radius);
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <nav class="container-fluid">
+        <ul>
+            <li><strong>📊 Teams Chat Exporter</strong></li>
+        </ul>
+        <ul>
+            <li><a href="/" {% if request.url.path == "/" %}aria-current="page"{% endif %}>Dashboard</a></li>
+            <li><a href="/chats" {% if request.url.path == "/chats" %}aria-current="page"{% endif %}>Chats</a></li>
+            <li><a href="/channels" {% if request.url.path == "/channels" %}aria-current="page"{% endif %}>Channels</a></li>
+            <li><a href="/history" {% if request.url.path == "/history" %}aria-current="page"{% endif %}>History</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="toast-container"></div>
+</body>
+</html>

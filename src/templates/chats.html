@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Chats — Teams Chat Exporter{% endblock %}
+
+{% block content %}
+<h2>💬 Chats</h2>
+<p>Select chats to export as markdown. Hidden chats sync with Microsoft Teams.</p>
+
+<div style="margin-bottom: 1rem;">
+    <label><input type="checkbox" id="select-all" checked> Select / Deselect All</label>
+    <span style="margin-left: 1rem; color: var(--pico-muted-color);">
+        {{ total_count }} total chats
+        ({{ hidden_count }} hidden)
+    </span>
+</div>
+
+{% if not chats and not hidden_chats %}
+    <p>No chats found. Make sure you have Teams conversations.</p>
+{% endif %}
+
+<form id="export-form"
+      hx-post="/api/export/chats"
+      hx-target="#export-results"
+      hx-swap="innerHTML"
+      hx-indicator="#export-spinner">
+
+    <div id="chat-list">
+        {% for chat in chats %}
+            {% with is_hidden=False %}
+                {% include "chat_row.html" %}
+            {% endwith %}
+        {% endfor %}
+    </div>
+
+    {% if hidden_chats %}
+    <details class="hidden-section">
+        <summary>Show hidden chats ({{ hidden_count }})</summary>
+        <div id="hidden-chat-list">
+            {% for chat in hidden_chats %}
+                {% with is_hidden=True %}
+                    {% include "chat_row.html" %}
+                {% endwith %}
+            {% endfor %}
+        </div>
+    </details>
+    {% endif %}
+
+    <div style="margin-top: 1.5rem;">
+        <button type="submit" class="primary">
+            📝 Export Selected Chats
+        </button>
+        <span id="export-spinner" class="htmx-indicator" style="margin-left: 1rem;">
+            ⏳ Exporting...
+        </span>
+    </div>
+</form>
+
+<div id="export-results" style="margin-top: 2rem;"></div>
+
+<script>
+    document.getElementById('select-all').addEventListener('change', function(e) {
+        const checkboxes = document.querySelectorAll('#chat-list input[type="checkbox"].export-check');
+        checkboxes.forEach(cb => cb.checked = e.target.checked);
+    });
+</script>
+{% endblock %}

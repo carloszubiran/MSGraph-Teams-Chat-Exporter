@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Channels — Teams Chat Exporter{% endblock %}
+
+{% block content %}
+<h2>📺 Channels</h2>
+<p>Browse your teams and select channels to export. Only selected channels are fetched.</p>
+
+{% if not teams %}
+    <p>No teams found. You may not be a member of any Teams.</p>
+{% endif %}
+
+<form id="channel-export-form"
+      hx-post="/api/export/channels"
+      hx-target="#export-results"
+      hx-swap="innerHTML"
+      hx-indicator="#export-spinner">
+
+    <div id="teams-list">
+        {% for team in teams %}
+        <div>
+            <div class="team-header"
+                 hx-get="/api/channels/{{ team.id }}"
+                 hx-target="#team-{{ loop.index }}-children"
+                 hx-trigger="click once"
+                 hx-swap="innerHTML">
+                ▶ {{ team.displayName }}
+                {% if team.description %}
+                <small style="color: var(--pico-muted-color); font-weight: normal;">
+                    — {{ team.description[:80] }}
+                </small>
+                {% endif %}
+            </div>
+            <div class="team-children" id="team-{{ loop.index }}-children" data-team-id="{{ team.id }}">
+                <small>Click to load channels...</small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+        <button type="submit" class="primary">
+            📝 Export Selected Channels
+        </button>
+        <span id="export-spinner" class="htmx-indicator" style="margin-left: 1rem;">
+            ⏳ Exporting...
+        </span>
+    </div>
+</form>
+
+<div id="export-results" style="margin-top: 2rem;"></div>
+{% endblock %}

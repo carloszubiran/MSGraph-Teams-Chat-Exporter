@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}History — Teams Chat Exporter{% endblock %}
+
+{% block content %}
+<h2>📁 Export History</h2>
+<p>Past export runs. Click a date to see the markdown files.</p>
+
+{% if not runs %}
+    <p>No exports yet. Go to <a href="/chats">Chats</a> or <a href="/channels">Channels</a> to export.</p>
+{% endif %}
+
+{% for run in runs %}
+<details>
+    <summary>
+        <strong>{{ run.date }}</strong>
+        — {{ run.count }} file{% if run.count != 1 %}s{% endif %}
+    </summary>
+    <div style="margin-left: 1.5rem; margin-top: 0.5rem;">
+        <a href="/history" role="button" class="outline small"
+           hx-post="/api/export/chats"
+           hx-vals='{"chat_ids": []}'
+           hx-confirm="Re-export is not yet re-implemented. Use the Chats or Channels page to export again.">
+            🔄 Re-export
+        </a>
+        <ul style="margin-top: 0.5rem;">
+            {% for file in run.files %}
+            <li>
+                <a href="#"
+                   hx-get="/api/preview/{{ run.date }}/{{ file }}"
+                   hx-target="#preview-content"
+                   hx-swap="innerHTML">
+                    {{ file }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</details>
+{% endfor %}
+
+<div id="preview-content" style="margin-top: 1.5rem;"></div>
+{% endblock %}

@@ -1,0 +1,34 @@
+<div class="chat-row {% if is_hidden %}hidden-chat-row{% endif %}">
+    <input type="checkbox"
+           name="chat_ids"
+           value="{{ chat.id }}"
+           class="export-check"
+           {% if not is_hidden %}checked{% endif %}>
+    <label>
+        {% if chat.topic %}
+            {{ chat.topic }}
+        {% else %}
+            {% set names = [] %}
+            {% for m in chat.members[:3] %}
+                {% set _ = names.append(m.displayName) %}
+            {% endfor %}
+            {{ names | join(", ") }}
+        {% endif %}
+        <small style="color: var(--pico-muted-color);">
+            ({{ chat.chatType }})
+        </small>
+    </label>
+    <span class="hidden-badge">
+        {% if is_hidden %}
+            👁 hidden
+        {% endif %}
+    </span>
+    <button type="button"
+            class="outline small"
+            hx-post="/api/chat/{{ chat.id }}/toggle-visibility"
+            hx-swap="outerHTML"
+            hx-target="closest .chat-row"
+            title="{{ 'Unhide' if is_hidden else 'Hide' }} this chat">
+        {{ '👁 Show' if is_hidden else '🙈 Hide' }}
+    </button>
+</div>

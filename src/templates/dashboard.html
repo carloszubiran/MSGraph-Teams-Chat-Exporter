@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Teams Chat Exporter{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number" id="auth-status">
+            {% if auth.authenticated %}✅{% else %}❌{% endif %}
+        </div>
+        <div>Authentication</div>
+        {% if auth.authenticated %}
+        <small>Tenant: {{ auth.tenant }}<br>Token expires in {{ auth.expires_in_minutes }} min</small>
+        {% else %}
+        <small>Not authenticated</small>
+        {% endif %}
+    </div>
+    <div class="stat-card">
+        <div class="stat-number" hx-get="/api/auth-status" hx-trigger="load delay:2s" hx-swap="none">
+            ⏳
+        </div>
+        <div>Status</div>
+        <small>Connecting...</small>
+    </div>
+</div>
+
+<h3>Quick Actions</h3>
+
+<div class="grid">
+    <a href="/chats" role="button" class="secondary">
+        💬 Browse &amp; Export Chats
+    </a>
+    <a href="/channels" role="button" class="secondary">
+        📺 Browse &amp; Export Channels
+    </a>
+    <a href="/history" role="button" class="secondary">
+        📁 View Export History
+    </a>
+</div>
+
+<h3>How It Works</h3>
+<ol>
+    <li><strong>Chats</strong> — Select your conversations, export to markdown with one click</li>
+    <li><strong>Channels</strong> — Browse your teams, pick specific channels to export</li>
+    <li><strong>Hide</strong> — Toggle chats hidden/visible — syncs with actual Teams</li>
+    <li><strong>History</strong> — Browse and re-export past runs</li>
+    <li><strong>Copilot</strong> — Feed the markdown files to Copilot for summarization</li>
+</ol>
+{% endblock %}

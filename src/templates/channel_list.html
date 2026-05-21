@@ -1,0 +1,17 @@
+<div style="padding: 0.5rem 0;">
+    {% for channel in channels %}
+    <div class="channel-row">
+        <input type="checkbox"
+               name="channel_refs"
+               value="{{ team_id }}|{{ channel.id }}">
+        <label>{{ channel.displayName }}</label>
+        {% if channel.description %}
+        <small style="color: var(--pico-muted-color);">
+            {{ channel.description[:60] }}
+        </small>
+        {% endif %}
+    </div>
+    {% else %}
+    <small>No channels found in this team.</small>
+    {% endfor %}
+</div>

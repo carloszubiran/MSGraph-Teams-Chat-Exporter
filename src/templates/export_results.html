@@ -1,0 +1,18 @@
+<h3>✅ Export Complete</h3>
+
+<p>{{ results|length }} item{% if results|length != 1 %}s{% endif %} exported to <code>{{ export_dir }}</code></p>
+
+{% for result in results %}
+<div class="export-result">
+    <strong>{{ result.chat_name }}</strong>
+    <small style="color: var(--pico-muted-color);">({{ result.chat_type }})</small><br>
+    {{ result.message_count }} messages →
+    <code>{{ result.file_path.split('/')[-1] }}{{ result.file_path.split('\\')[-1] }}</code>
+</div>
+{% endfor %}
+
+<div style="margin-top: 1rem;">
+    <a href="/history" role="button" class="secondary">📁 View History</a>
+    <a href="/chats" role="button">💬 Export More</a>
+    <a href="/channels" role="button">📺 Export Channels</a>
+</div>
